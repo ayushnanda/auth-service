@@ -1,0 +1,56 @@
+server:
+  port: 9001
+
+spring:
+  application:
+    name: auth-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/auth_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: rootpassword
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+jwt:
+  secret: a-very-secure-jwt-secret-key-that-is-at-least-32-chars-long
+  expiration-ms: 900000
+  refresh-expiration-ms: 604800000
+
+app:
+  email:
+    from: no-reply@ecommerce.com
+  otp:
+    max-attempts: 3
+    expiry-minutes: 5
+  frontend:
+    url: http://localhost:3000
+  rate-limit:
+    otp:
+      max-requests: 3
+      window-seconds: 300
+    login:
+      max-requests: 10
+      window-seconds: 900
+  social:
+    google:
+      client-id: YOUR_GOOGLE_CLIENT_ID_HERE   # Replace before deployment
